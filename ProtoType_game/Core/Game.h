@@ -22,8 +22,8 @@ public:
     sf::RenderWindow& getWindow();
     GameSettings& getSettings();
 
-    void drawCenteredText(const std::string& message, float y, unsigned int size,
-        sf::Color color = sf::Color::White);
+    const sf::Font& getFont() const;
+
 
 private:
     enum class StateAction

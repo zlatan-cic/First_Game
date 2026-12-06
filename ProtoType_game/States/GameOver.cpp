@@ -1,6 +1,7 @@
 #include "GameOver.h"
 #include "Game.h"
 #include "MenuState.h"
+#include "../UI/UIHelper.h"
 
 GameOverState::GameOverState(Game& game, const std::string& winnerName)
     : State(game),
@@ -30,6 +31,24 @@ void GameOverState::draw(sf::RenderWindow& window)
     overlay.setFillColor(sf::Color(0, 0, 0, 150));
     window.draw(overlay);
 
-    game.drawCenteredText(winnerName + " wins!", 280.f, 40);
-    game.drawCenteredText("Press Enter for menu", 340.f, 18, sf::Color(180, 178, 169));
+    //game.drawCenteredText(winnerName + " wins!", 280.f, 40);
+    //game.drawCenteredText("Press Enter for menu", 340.f, 18, sf::Color(180, 178, 169));
+    UIHelper::drawCenteredText(
+        window,
+        game.getFont(),
+        winnerName + " Wins!!! ",
+        280.f,
+        40
+    );
+
+    UIHelper::drawCenteredText(
+        window,
+        game.getFont(),
+        "Press Enter for menu",
+        340.f,
+        18,
+        sf::Color(180, 178, 169)
+    );
+
+
 }

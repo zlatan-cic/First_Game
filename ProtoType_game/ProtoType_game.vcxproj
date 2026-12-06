@@ -135,7 +135,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="States\GameIver.cpp" />
+    <ClCompile Include="States\GameOver.cpp" />
     <ClCompile Include="States\MenuState.cpp" />
     <ClCompile Include="States\PauseState.cpp" />
     <ClCompile Include="States\PlayState.cpp" />
@@ -146,6 +146,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player\Player.cpp" />
     <ClCompile Include="Player\PlayerController.cpp" />
+    <ClCompile Include="UI\UIHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config\GameState.h" />
@@ -168,6 +169,7 @@
     <ClInclude Include="Player\PlayerConfig.h" />
     <ClInclude Include="Player\PlayerController.h" />
     <ClInclude Include="Player\PlayerControls.h" />
+    <ClInclude Include="UI\UIHelper.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="players.json" />

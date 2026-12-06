@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "PlayState.h"
 #include "ConfigLoader.h"
+#include "../UI/UIHelper.h"
 
 MenuState::MenuState(Game& game) : State(game)
 {}
@@ -106,18 +107,44 @@ void MenuState::update(float)
     // The menu has no physics, nothing to update
 }
 
-void MenuState::draw(sf::RenderWindow&)
+void MenuState::draw(sf::RenderWindow& window)
 {
     const sf::Color normal(241, 239, 232);
     const sf::Color selected(250, 199, 117);
     const sf::Color disabled(136, 135, 128);
     const sf::Color hint(180, 178, 169);
 
-    game.drawCenteredText("First Game", 120.f, 56, normal);
-    game.drawCenteredText("Welcome! Choose game mode", 175.f, 20, hint);
+
+    const sf::Font& font = game.getFont();
+
+    UIHelper::drawCenteredText(
+        window,
+        font, // game.getFont(),
+        "First Game",
+        120.f,
+        56,
+        normal
+    );
+
+    UIHelper::drawCenteredText(
+        window,
+        font, // game.getFont(),
+        "Welcome! Choose game mode ",
+        175.f,
+        20,
+        hint
+    );
 
     const LevelConfig& level = levels[game.getSettings().levelIndex];
-    game.drawCenteredText("Level: < " + level.name + " >", 215.f, 22, normal);
+
+    UIHelper::drawCenteredText(
+        window,
+        font,
+        "Level: < " + level.name + " >",
+        215.f,
+        22,
+        normal
+    );
 
     const float startY = 260.f;
     const float spacing = 50.f;
@@ -140,14 +167,19 @@ void MenuState::draw(sf::RenderWindow&)
             color = selected;
         }
 
-        game.drawCenteredText(label, startY + i * spacing, 26, color);
+        UIHelper::drawCenteredText(window, font,
+            label, startY + i * spacing, 26, color);
     }
 
     if (!message.empty())
     {
-        game.drawCenteredText(message, 480.f, 20, selected);
+        UIHelper::drawCenteredText(window, font,
+            message, 480.f, 20, selected);
     }
 
-    game.drawCenteredText("Left/Right - level", 525.f, 16, hint);
-    game.drawCenteredText("Up/Down - choose    Enter - confirm", 555.f, 16, hint);
+    UIHelper::drawCenteredText(window, font,
+        "Left/Right - level", 525.f, 16, hint);
+
+    UIHelper::drawCenteredText(window, font,
+        "Up/Down - choose    Enter - confirm", 555.f, 16, hint);
 }

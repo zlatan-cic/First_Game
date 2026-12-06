@@ -1,6 +1,7 @@
 #include "PauseState.h"
 #include "Game.h"
 #include "MenuState.h"
+#include "../UI/UIHelper.h"
 
 PauseState::PauseState(Game& game) : State(game)
 {}
@@ -36,6 +37,23 @@ void PauseState::draw(sf::RenderWindow& window)
     overlay.setFillColor(sf::Color(0, 0, 0, 150));
     window.draw(overlay);
 
-    game.drawCenteredText("PAUSED", 280.f, 48);
-    game.drawCenteredText("Esc - continue    Q - menu", 340.f, 18, sf::Color(180, 178, 169));
+    //game.drawCenteredText("PAUSED", 280.f, 48);
+    //game.drawCenteredText("Esc - continue    Q - menu", 340.f, 18, sf::Color(180, 178, 169));
+
+    UIHelper::drawCenteredText(
+        window,
+        game.getFont(),
+        "PAUSED",
+        280.f,
+        48
+    );
+
+    UIHelper::drawCenteredText(
+        window,
+        game.getFont(),
+        "Esc - continue  Q - menu",
+        340.f,
+        18,
+        sf::Color(180, 178, 169)
+    );
 }

@@ -132,15 +132,7 @@ GameSettings& Game::getSettings()
     return settings;
 }
 
-void Game::drawCenteredText(const std::string& message, float y, unsigned int size, sf::Color color)
+const sf::Font& Game::getFont() const
 {
-    sf::Text text(font, message, size);
-    text.setFillColor(color);
-
-    const auto bounds = text.getLocalBounds();
-    text.setOrigin(bounds.position + bounds.size / 2.f);
-
-    text.setPosition({ m_Window.getSize().x / 2.f, y });
-
-    m_Window.draw(text);
+    return font;
 }
