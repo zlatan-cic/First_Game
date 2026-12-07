@@ -8,6 +8,7 @@
 #include "LevelConfig.h"
 #include <cstddef>
 #include <vector>
+#include "../Platforms/Platform.h"
 
 class PlayState : public State
 {
@@ -43,7 +44,8 @@ private:
     std::vector<PlayerController> controllers;
 
     sf::RectangleShape background;
-    std::vector<sf::RectangleShape> platforms;
+    //std::vector<sf::RectangleShape> platforms;
+    std::vector<Platform> platforms;
 
     std::vector<sf::RectangleShape> healthBars;
     float healthBarWidth = 0.f;

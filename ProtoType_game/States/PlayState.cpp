@@ -5,6 +5,7 @@
 #include "GameOver.h"
 #include <iostream>
 #include <string>
+#include "../Platforms/Platform.h"
 
 PlayState::PlayState(Game& game, const LevelConfig& level)
     : State(game),
@@ -84,10 +85,7 @@ void PlayState::initPlatforms()
 
     for (const PlatformConfig& platformConfig : level.platforms)
     {
-        sf::RectangleShape platform(platformConfig.size);
-        platform.setPosition(platformConfig.position);
-        platform.setFillColor(level.platformColor);
-        platforms.push_back(platform);
+        platforms.emplace_back(platformConfig, level.platformColor);
     }
 }
 
@@ -154,7 +152,7 @@ void PlayState::handlePlatformCollisions(Player& player)
 {
     for (const auto& platform : platforms)
     {
-        const CollisionInfo info = collisionSystem.check(player.getBounds(), platform.getGlobalBounds());
+        const CollisionInfo info = collisionSystem.check(player.getBounds(), platform.getBounds());
 
         if (info.side == CollisionSide::Top && player.isMovingDown())
         {
@@ -261,7 +259,7 @@ void PlayState::draw(sf::RenderWindow& window)
 
     for (const auto& platform : platforms)
     {
-        window.draw(platform);
+        platform.draw(window);
     }
 
     for (Player& player : players)
