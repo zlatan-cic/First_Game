@@ -131,6 +131,11 @@ void PlayState::update(float dt)
     // Read keyboard
     inputSystem.update();
 
+    for (Platform& platform : platforms)
+    {
+        platform.update(dt);
+    }
+
     for (Player& player : players)
     {
         if (!player.isAlive())

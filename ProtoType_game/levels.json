@@ -2,12 +2,35 @@
   "levels": [
     {
       "name": "Classic",
-      "background": [0, 0, 0],
-      "platformColor": [0, 200, 0],
+      "background": [ 0, 0, 0 ],
+      "platformColor": [ 0, 200, 0 ],
       "platforms": [
-        { "x": 100, "y": 500, "width": 600, "height": 40 },
-        { "x": 100, "y": 380, "width": 250, "height": 25 },
-        { "x": 450, "y": 260, "width": 250, "height": 25 }
+        {
+          "x": 100,
+          "y": 500,
+          "width": 600,
+          "height": 40
+        },
+        {
+          "x": 100,
+          "y": 380,
+          "width": 250,
+          "height": 25,
+          "behavior": "MoveHorizontal",
+          "speed": 100,
+          "minBound": 100,
+          "maxBound": 450
+        },
+        {
+          "x": 450,
+          "y": 260,
+          "width": 250,
+          "height": 25,
+          "behavior": "MoveVertical",
+          "speed": 60,
+          "minBound": 150,
+          "maxBound": 350
+        }
       ]
     },
     {

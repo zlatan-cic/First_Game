@@ -122,6 +122,9 @@
     <ClInclude Include="Platforms\Platform.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Platforms\PlatformBehavior.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="players.json" />

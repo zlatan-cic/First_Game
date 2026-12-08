@@ -55,6 +55,20 @@ namespace
         );
     }
 
+    PlatformBehavior parsePlatformsBehavior(const std::string& behavior)
+    {
+        if (behavior == "MoveHorizontal")
+            return PlatformBehavior::MoveHorizontal;
+
+        if (behavior == "MoveVertical")
+            return PlatformBehavior::MoveVertical;
+
+        if (behavior == "Rotate")
+            return PlatformBehavior::Rotate;
+
+        return PlatformBehavior::Static;
+    }
+
     LevelConfig parseLevel(const json& data)
     {
         LevelConfig level;
@@ -76,6 +90,15 @@ namespace
             PlatformConfig platform;
             platform.position = { platformData.at("x").get<float>(), platformData.at("y").get<float>() };
             platform.size = { platformData.at("width").get<float>(), platformData.at("height").get<float>() };
+            
+            platform.behavior = parsePlatformsBehavior(
+                platformData.value("behavior", std::string("Static"))
+            );
+
+            platform.speed = platformData.value("speed", platform.speed);
+            platform.minBound = platformData.value("minBound", platform.minBound);
+            platform.maxBound = platformData.value("maxBound", platform.maxBound);
+            
             level.platforms.push_back(platform);
         }
 
