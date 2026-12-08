@@ -259,6 +259,10 @@ void Player::setPositionX(float x)
     shape.setPosition({ x, shape.getPosition().y });
 }
 
+void Player::applyDisplacement(const sf::Vector2f& displacement)
+{
+    shape.move(displacement);
+}
 
 void Player::resetPosition()
 {

@@ -10,6 +10,7 @@
 #include <vector>
 #include "../Platforms/Platform.h"
 
+
 class PlayState : public State
 {
 public:
@@ -27,6 +28,7 @@ private:
     void initUI();
 
     void handlePlatformCollisions(Player& player);
+    void carryPlayer(Player& player);
     void handleScreenEdges(Player& player);
     void handleAttacks();
     void updateHealthBars();

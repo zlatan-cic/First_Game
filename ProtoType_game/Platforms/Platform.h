@@ -14,6 +14,7 @@ private:
 	float m_maxBound;
 
 	float m_direction = 1.f;
+	sf::Vector2f m_displacement = { 0.f, 0.f };
 
 	void moveHorizontal(float dt);
 	void moveVertical(float dt);
@@ -26,6 +27,7 @@ public:
 
 	sf::FloatRect getBounds() const;
 	sf::Vector2f getPosition() const;
+	sf::Vector2f getDisplacement() const;
 
 	void update(float dt);
 };

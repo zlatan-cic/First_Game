@@ -89,8 +89,15 @@ void Platform::moveVertical(float dt)
 	m_shape.setPosition(position);
 }
 
+sf::Vector2f Platform::getDisplacement() const
+{
+	return m_displacement;
+}
+
 void Platform::update(float dt)
 {
+	const sf::Vector2f previousPosition = m_shape.getPosition();
+
 	switch (m_behavior)
 	{
 	case PlatformBehavior::Static:
@@ -108,4 +115,7 @@ void Platform::update(float dt)
 		rotate(dt);
 		break;
 	}
+
+	m_displacement = m_shape.getPosition() - previousPosition;
 }
+

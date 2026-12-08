@@ -6,6 +6,7 @@
 #include <iostream>
 #include <string>
 #include "../Platforms/Platform.h"
+#include <cmath>
 
 PlayState::PlayState(Game& game, const LevelConfig& level)
     : State(game),
@@ -143,6 +144,7 @@ void PlayState::update(float dt)
             continue;
         }
 
+        carryPlayer(player);
         player.update(dt);
         handlePlatformCollisions(player);
         handleScreenEdges(player);
@@ -163,6 +165,35 @@ void PlayState::handlePlatformCollisions(Player& player)
         {
             player.landOn(platform.getPosition().y);
         }
+    }
+}
+
+void PlayState::carryPlayer(Player& player)
+{
+    if (!player.isMovingDown())
+        return;
+
+    const sf::FloatRect playerBounds = player.getBounds();
+    const float playerBottom = playerBounds.position.y + playerBounds.size.y;
+
+    for (const Platform& platform : platforms)
+    {
+        sf::FloatRect previousBounds = platform.getBounds();
+
+        previousBounds.position -= platform.getDisplacement();
+
+        const bool standingOnPlatform = std::abs(playerBottom - previousBounds.position.y) <= 1.f;
+
+        const bool horizontalOverlap =
+            playerBounds.position.x < previousBounds.position.x + previousBounds.size.x &&
+            playerBounds.position.x + playerBounds.size.x > previousBounds.position.x;
+
+        if (standingOnPlatform && horizontalOverlap)
+        {
+            player.applyDisplacement(platform.getDisplacement());
+            break;
+        }
+
     }
 }
 

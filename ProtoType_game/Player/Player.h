@@ -98,6 +98,8 @@ public:
     void landOn(float surfaceY);
     void setPositionX(float x);
 
+    void applyDisplacement(const sf::Vector2f& displacement);
+
     bool isMovingDown() const;
 
 
